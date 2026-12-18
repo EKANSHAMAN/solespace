@@ -6,6 +6,8 @@ import {
     useReducer,
 } from "react";
 
+import { validateCoupon } from "../utils/couponCalculator";
+
 const CartContext = createContext(null);
 
 const initialState = {
@@ -128,6 +130,36 @@ export function CartProvider({ children }) {
         getInitialState
     );
 
+    const cartCount = state.items.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    const cartSubtotal = state.items.reduce(
+        (total, item) => total + item.price * item.quantity,
+        0
+    );
+
+    const cartMrpTotal = state.items.reduce(
+        (total, item) => total + item.mrp * item.quantity,
+        0
+    );
+
+    // Revalidate applied coupon whenever cart subtotal changes
+    useEffect(() => {
+        if (!state.appliedCoupon) return;
+
+        const validation = validateCoupon(
+            state.appliedCoupon,
+            cartSubtotal
+        );
+
+        if (!validation.valid) {
+            dispatch({ type: "REMOVE_COUPON" });
+        }
+    }, [state.appliedCoupon, cartSubtotal]);
+
+    // Keep cart synchronized with localStorage
     useEffect(() => {
         try {
             localStorage.setItem(
@@ -164,20 +196,7 @@ export function CartProvider({ children }) {
         dispatch({ type: "CLEAR_CART" });
     };
 
-    const cartCount = state.items.reduce(
-        (total, item) => total + item.quantity,
-        0
-    );
-
-    const cartSubtotal = state.items.reduce(
-        (total, item) => total + item.price * item.quantity,
-        0
-    );
-
-    const cartMrpTotal = state.items.reduce(
-        (total, item) => total + item.mrp * item.quantity,
-        0
-    );
+    
 
     const applyCoupon = (coupon) => {
         dispatch({
