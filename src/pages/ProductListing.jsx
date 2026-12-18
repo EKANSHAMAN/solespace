@@ -1,13 +1,14 @@
-
 import { useState } from "react";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { products } from "../data/products";
 import ProductCard from "../components/ProductCard";
+import { useCart } from "../context/CartContext";
 
 function ProductListing() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [sortBy, setSortBy] = useState("featured");
+  const { addToCart } = useCart();
 
   const categories = [
     "All",
@@ -48,11 +49,6 @@ function ProductListing() {
           return 0;
       }
     });
-
-  const handleAddToBag = (product, size) => {
-    console.log("Selected product:", product.name);
-    console.log("Selected size:", size);
-  };
 
   return (
     <div className="bg-white">
@@ -180,7 +176,7 @@ function ProductListing() {
               <ProductCard
                 key={product.id}
                 product={product}
-                onAddToBag={handleAddToBag}
+                onAddToBag={addToCart}
               />
             ))}
           </div>
