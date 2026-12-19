@@ -4,7 +4,7 @@
 
 SOLESPACE is a modern sneaker shopping experience built for the **Quickeee Software Development Intern Engineering Assignment**. It provides a complete e-commerce journey, from browsing sneakers to placing a mock order.
 
-**[Live Demo](https://solespace-zeta.vercel.app/)** · **[GitHub Repository](https://github.com/EKANSHAMAN/solespace)**
+**[Live Demo](https://solespace-zeta.vercel.app/)** · **[GitHub Repository](https://github.com/EKANSHAMAN/solespace)** · **[Demo Video](https://drive.google.com/file/d/1pKdPgoLBqlQ9Tz4WJsHtCrevgOqqk_2f/view?usp=sharing)**
 
 ---
 
