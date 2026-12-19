@@ -4,6 +4,7 @@ import Footer from './components/Footer'
 import ProductListing from './pages/ProductListing'
 import Bag from "./pages/Bag";
 import Coupons from "./pages/Coupons";
+import Checkout from "./pages/Checkout";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/" element={<ProductListing />} />
           <Route path="/bag" element={<Bag />} />
           <Route path="/coupons" element={<Coupons />} />
+          <Route path="/checkout" element={<Checkout />} />
         </Routes>
       </main>
 

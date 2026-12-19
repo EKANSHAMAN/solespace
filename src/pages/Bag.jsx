@@ -299,14 +299,21 @@ function Bag() {
                             You save {formatPrice(summary.totalSavings)} on this order.
                         </p>
 
-                        <button
-                            type="button"
-                            disabled
-                            title="Checkout will be enabled in the next implementation task"
-                            className="mt-7 w-full rounded-full bg-gray-300 py-4 text-sm font-bold text-white cursor-not-allowed"
-                        >
-                            Checkout Coming Next
-                        </button>
+                        {items.length > 0 ? (
+                            <Link
+                                to="/checkout"
+                                className="mt-5 flex w-full items-center justify-center bg-black px-6 py-4 text-sm font-bold text-white transition hover:bg-orange-600"
+                            >
+                                Proceed to checkout
+                            </Link>
+                        ) : (
+                            <button
+                                disabled
+                                className="mt-5 w-full cursor-not-allowed bg-gray-300 px-6 py-4 text-sm font-bold text-gray-500"
+                            >
+                                Proceed to checkout
+                            </button>
+                        )}
 
                         <p className="mt-4 text-center text-xs text-gray-400">
                             Secure checkout · Easy shopping
